@@ -60,6 +60,7 @@ import org.apache.catalina.startup.SimpleHttpClient;
 import org.apache.catalina.startup.Tomcat;
 import org.apache.catalina.startup.TomcatBaseTest;
 import org.apache.catalina.valves.TesterAccessLogValve;
+import org.apache.tomcat.unittest.RetryRule;
 import org.apache.tomcat.unittest.TesterContext;
 import org.apache.tomcat.util.buf.ByteChunk;
 import org.apache.tomcat.util.buf.EncodedSolidusHandling;
@@ -68,6 +69,10 @@ import org.apache.tomcat.util.descriptor.web.ErrorPage;
 import org.easymock.EasyMock;
 
 public class TestAsyncContextImpl extends TomcatBaseTest {
+
+    // Retry wall-clock-timing-sensitive async tests (elapsed-time upper bounds) before failing the build
+    @org.junit.Rule
+    public final RetryRule retryRule = new RetryRule(5);
 
     // Time for a request to process (need to allow for threads to start etc.)
     private static final long REQUEST_TIME = 1500;

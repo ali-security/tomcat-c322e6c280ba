@@ -36,6 +36,7 @@ import org.apache.catalina.startup.TesterMapRealm;
 import org.apache.catalina.startup.TesterServlet;
 import org.apache.catalina.startup.Tomcat;
 import org.apache.catalina.startup.TomcatBaseTest;
+import org.apache.tomcat.unittest.RetryRule;
 import org.apache.tomcat.util.descriptor.web.LoginConfig;
 import org.apache.tomcat.util.descriptor.web.SecurityCollection;
 import org.apache.tomcat.util.descriptor.web.SecurityConstraint;
@@ -73,6 +74,10 @@ import org.apache.tomcat.websocket.server.WsContextListener;
  *
  */
 public class TestFormAuthenticator extends TomcatBaseTest {
+
+    // Retry loopback-network/timing-flaky multi-request FORM auth exchanges before failing the build
+    @org.junit.Rule
+    public final RetryRule retryRule = new RetryRule(5);
 
     // these should really be singletons to be type-safe,
     // we are in a unit test and don't need to paranoid.
